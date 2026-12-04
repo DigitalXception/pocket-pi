@@ -6,7 +6,7 @@ The full terminal — streamed, interactive, end-to-end encrypted, LAN-only.</p>
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/pi-package-8A2BE2" alt="pi package">
-  <a href="https://github.com/kolt-mcb/pocket-pi-app"><img src="https://img.shields.io/badge/client-Android-3DDC84" alt="Android client"></a>
+  <a href="https://github.com/DigitalXception/pocket-pi-app"><img src="https://img.shields.io/badge/client-Android-3DDC84" alt="Android client"></a>
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@ Pocket Pi shows your live pi terminal on your phone and lets you
 type back. Everything works exactly like it does at your desk — menus,
 pickers, slash commands — resized to fit your phone's screen. Setup is one
 install command and one QR scan. The phone app is
-[pocket-pi-app](https://github.com/kolt-mcb/pocket-pi-app);
+[pocket-pi-app](https://github.com/DigitalXception/pocket-pi-app);
 under the hood it's plain WebSocket + JSON, so other clients can connect
 too.
 
@@ -52,12 +52,20 @@ The mirror is a real terminal, not a chat view — anything pi renders, the
 phone renders. Here that's [pi-doom](https://github.com/badlogic/pi-doom)
 running in a session tab, played from the phone's terminal keyboard.
 
+## Windows-friendly fork
+
+Based on [Pocket Pi by kolt-mcb](https://github.com/kolt-mcb/pocket-pi). Includes Pi 1.x input and fullscreen mirroring fixes, skipped-frame retries, and native Windows Terminal peer launching. Unix support is retained. On Windows, install Windows Terminal and put Pi on PATH for launching saved/new sessions from Android.
+
+The matching [Android fork](https://github.com/DigitalXception/pocket-pi-app) publishes its APK through GitHub Actions.
+
+To migrate from upstream, close Pi sessions when safe, run `pi remove git:github.com/kolt-mcb/pocket-pi`, then install this fork. Do not load both extensions at once.
+
 ## Quick start
 
 **1 — Install the extension** on the machine running pi:
 
 ```bash
-pi install git:github.com/kolt-mcb/pocket-pi
+pi install git:github.com/DigitalXception/pocket-pi
 ```
 
 **2 — Launch `pi`.** The server starts with the session and prints its URL
@@ -74,11 +82,11 @@ with `/remote-stop`):
 ```
 
 **3 — Pair your phone.** Install the
-[Android app](https://github.com/kolt-mcb/pocket-pi-app/releases)
+[Android app](https://github.com/DigitalXception/pocket-pi-app/releases)
 and scan the QR. The QR carries the address, the auth token, and the TLS
 fingerprint the app pins — one scan does the whole setup.
 
-To update later: `pi update git:github.com/kolt-mcb/pocket-pi`, then
+To update later: `pi update git:github.com/DigitalXception/pocket-pi`, then
 restart pi.
 
 ## Configuration
@@ -168,7 +176,7 @@ for host→client).
 ## Development
 
 ```bash
-git clone https://github.com/kolt-mcb/pocket-pi
+git clone https://github.com/DigitalXception/pocket-pi
 cd pi-remote-control
 npm install
 pi -e ./extension.ts   # load the extension directly for this run

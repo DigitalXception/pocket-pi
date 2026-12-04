@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "description": "Your pi session, live on your phone — full terminal mirror over LAN WebSocket",
   "type": "module",
-  "homepage": "https://github.com/kolt-mcb/pocket-pi",
+  "homepage": "https://github.com/DigitalXception/pocket-pi",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kolt-mcb/pocket-pi.git"
+    "url": "https://github.com/DigitalXception/pocket-pi.git"
   },
   "keywords": [
     "pi",

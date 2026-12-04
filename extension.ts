@@ -144,7 +144,7 @@ const DEFAULT_PORT = Number(process.env.PI_REMOTE_PORT) || 8765;
 type TokenSource = "env" | "file" | "generated" | "disabled";
 function resolveToken(): { token: string; source: TokenSource; tokenFile: string } {
   const tokenFile = path.join(
-    process.env.HOME || ".",
+    process.env.HOME || os.homedir(),
     ".pi", "agent", "pi-remote-control.token",
   );
   if (process.env.PI_REMOTE_CONTROL_NO_AUTH === "1") {
@@ -179,8 +179,8 @@ const { token: AUTH_TOKEN, source: AUTH_TOKEN_SOURCE, tokenFile: AUTH_TOKEN_FILE
 // CA, no hostname matching needed (we connect by IP). Rotate by deleting the
 // .crt and .key files and restarting pi: a fresh cert is minted and the next
 // QR carries its new fingerprint.
-const CERT_FILE = path.join(process.env.HOME || ".", ".pi", "agent", "pi-remote-control.crt");
-const KEY_FILE  = path.join(process.env.HOME || ".", ".pi", "agent", "pi-remote-control.key");
+const CERT_FILE = path.join(process.env.HOME || os.homedir(), ".pi", "agent", "pi-remote-control.crt");
+const KEY_FILE  = path.join(process.env.HOME || os.homedir(), ".pi", "agent", "pi-remote-control.key");
 
 type TlsSource = "loaded" | "generated";
 // `selfsigned.generate` is async in v5+ (returns a Promise) — must await.
@@ -2630,7 +2630,7 @@ function handleHostCmd(cmd: Record<string, unknown>, pi: ExtensionAPI, ws: WebSo
         // Use a real Windows Terminal tab (ConPTY), keeping shell arguments
         // literal and sharing the host's token/certificate directory and port.
         const psQuote = (s: string) => `'${s.replace(/'/g, "''")}'`;
-        const psCommand = `$env:HOME=${psQuote(path.resolve(process.env.HOME || "."))}; $env:PI_REMOTE_PORT='${DEFAULT_PORT}'; $env:PI_REMOTE_CONTROL_NO_AUTOSTART='0'; Set-Location -LiteralPath ${psQuote(cwd || process.cwd())} -ErrorAction Stop; & pi${sessionPath ? ` --session ${psQuote(sessionPath)}` : ""}`;
+        const psCommand = `$env:HOME=${psQuote(path.resolve(process.env.HOME || os.homedir()))}; $env:PI_REMOTE_PORT='${DEFAULT_PORT}'; $env:PI_REMOTE_CONTROL_NO_AUTOSTART='0'; Set-Location -LiteralPath ${psQuote(cwd || process.cwd())} -ErrorAction Stop; & pi${sessionPath ? ` --session ${psQuote(sessionPath)}` : ""}`;
         const child = spawnChild(
           windows ? "wt.exe" : "setsid",
           windows
